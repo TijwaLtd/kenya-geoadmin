@@ -1,0 +1,112 @@
+:root {
+  --bg: #050d14;
+  --surface: #0a1825;
+  --surface2: #0f2030;
+  --surface3: #142840;
+  --border: #1a3a52;
+  --border2: #244d6b;
+  --accent: #00e5ff;
+  --accent2: #39ff14;
+  --accent3: #ff6b35;
+  --accent4: #c084fc;
+  --gold: #ffd700;
+  --text: #e2f4ff;
+  --text2: #a8cfe0;
+  --muted: #5a8a9f;
+  --danger: #ff4757;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #050d14 !important;
+  font-family: 'Sora', sans-serif !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(10, 24, 37, 0.97) !important;
+  border: 1px solid var(--border2) !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0,229,255,0.1) !important;
+  backdrop-filter: blur(20px);
+}
+
+.leaflet-popup-tip {
+  background: rgba(10, 24, 37, 0.97) !important;
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px !important;
+  min-width: 200px;
+}
+
+.leaflet-bar a {
+  background: var(--surface2) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.leaflet-bar a:hover {
+  background: var(--surface3) !important;
+  color: var(--accent) !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.fade-in { animation: fadeIn 0.25s ease forwards; }
+.slide-in { animation: slideIn 0.2s ease forwards; }
+
+/* Loading spinner */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
